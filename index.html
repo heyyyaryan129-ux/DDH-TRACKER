@@ -132,7 +132,7 @@
                 Weekly Study Performance Tracker
               </h1>
               <p class="text-xs sm:text-sm text-slate-400">
-                Dual-Track System: <span class="text-cyan-400 font-medium">Competitive Exams</span> &amp; <span class="text-emerald-400 font-medium">B.Sc. (Math &amp; CS)</span>
+                <span id="track-label" class="text-cyan-400 font-medium">Custom Study Plan</span> (Flexible 7-Day Tracker)
               </p>
             </div>
           </div>
@@ -180,7 +180,7 @@
 
         <div>
           <label for="meta-from" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
-            Week From (Mon)
+            Start Date
           </label>
           <input
             id="meta-from"
@@ -191,7 +191,7 @@
 
         <div>
           <label for="meta-to" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
-            Week To (Sun)
+            End Date (Auto)
           </label>
           <input
             id="meta-to"
@@ -1074,6 +1074,14 @@
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js');
   }
+</script>
+  <script>
+document.getElementById('meta-from').addEventListener('change', function () {
+  if (!this.value) return;
+  const d = new Date(this.value);
+  d.setDate(d.getDate() + 6);
+  document.getElementById('meta-to').value = d.toISOString().split('T')[0];
+});
 </script>
 </body>
 </html>
