@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DDH — Weekly Study Performance Tracker</title>
+  <!-- Tailwind CSS CDN for rapid, responsive styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            slateBg: '#070b14',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom Glassmorphism & Subtle Neon Accents */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #070b14;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(6, 182, 212, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 15%, rgba(16, 185, 129, 0.10), transparent 34%),
+        radial-gradient(circle at 50% 95%, rgba(59, 130, 246, 0.08), transparent 40%);
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    .glass-card-subtle {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .neon-cyan {
+      box-shadow: 0 0 18px -4px rgba(6, 182, 212, 0.35);
+    }
+
+    .neon-emerald {
+      box-shadow: 0 0 18px -4px rgba(16, 185, 129, 0.35);
+    }
+
+    .neon-red {
+      box-shadow: 0 0 18px -4px rgba(244, 63, 94, 0.35);
+    }
+
+    /* Smooth Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    /* Prevent accidental text selection on rapid button taps */
+    .no-select {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Smooth bar height transition */
+    .chart-bar {
+      transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+    }
+  </style>
+</head>
+<body class="antialiased pb-12">
+
+  <!-- Main Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+
+    <!-- ==================== 1. TOP HEADER ==================== -->
+    <header class="glass-card rounded-2xl p-5 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <!-- Brand & Title -->
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white font-extrabold text-sm shadow-lg shadow-cyan-500/20">
+              DDH
+            </span>
+            <div>
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                Weekly Study Performance Tracker
+              </h1>
+              <p class="text-xs sm:text-sm text-slate-400">
+                Dual-Track System: <span class="text-cyan-400 font-medium">Competitive Exams</span> &amp; <span class="text-emerald-400 font-medium">B.Sc. (Math &amp; CS)</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions: Rulebook & Reset -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="btn-open-rules"
+            type="button"
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-800/80 hover:bg-slate-700/80 text-cyan-300 border border-cyan-500/30 transition flex items-center gap-2 active:scale-95"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            Rulebook &amp; Matrix
+          </button>
+
+          <button
+            id="btn-open-reset"
+            type="button"
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 transition flex items-center gap-2 active:scale-95"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Reset Week
+          </button>
+        </div>
+      </div>
+
+      <!-- Editable Metadata Row -->
+      <div class="mt-5 pt-5 border-t border-slate-700/60 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div>
+          <label for="meta-candidate" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+            Candidate Name
+          </label>
+          <input
+            id="meta-candidate"
+            type="text"
+            placeholder="Enter your name"
+            class="w-full px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition"
+          />
+        </div>
+
+        <div>
+          <label for="meta-from" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+            Week From (Mon)
+          </label>
+          <input
+            id="meta-from"
+            type="date"
+            class="w-full px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-cyan-500 transition [color-scheme:dark]"
+          />
+        </div>
+
+        <div>
+          <label for="meta-to" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+            Week To (Sun)
+          </label>
+          <input
+            id="meta-to"
+            type="date"
+            class="w-full px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-cyan-500 transition [color-scheme:dark]"
+          />
+        </div>
+
+        <!-- Auto Consistency Streak Card -->
+        <div class="rounded-xl bg-gradient-to-br from-amber-500/15 to-orange-600/10 border border-amber-500/30 px-4 py-2 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-300/90">
+              Consistency Streak
+            </p>
+            <p class="text-xs text-slate-400">Consecutive 5+ pt days</p>
+          </div>
+          <div class="text-right">
+            <span id="header-streak" class="text-2xl font-extrabold text-amber-400">0</span>
+            <span class="text-xs font-semibold text-amber-300 block -mt-1">DAYS</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 2. SUMMARY & CHART GRID ==================== -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Auto-Updating Visual Chart (7 cols on lg) -->
+      <div class="lg:col-span-7 glass-card rounded-2xl p-5 sm:p-6 flex flex-col">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-white">Daily Points Graph (0–12)</h2>
+            <p class="text-xs text-slate-400">Net daily score plotted against the <span class="text-rose-400 font-semibold">5 pt Baseline Target</span></p>
+          </div>
+          <div class="flex items-center gap-3 text-[11px] font-medium text-slate-300">
+            <span class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-sm bg-cyan-400 inline-block"></span> &ge;5 pts
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span> 1–4 pts
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> &le;0 pts
+            </span>
+          </div>
+        </div>
+
+        <!-- Pure HTML/CSS/SVG Responsive Chart -->
+        <div class="relative flex-1 min-h-[260px] pt-4 pb-8 pl-8 pr-2 select-none">
+          <!-- Grid & Y-Axis Labels (generated by JS) -->
+          <div id="chart-grid" class="absolute inset-x-0 top-4 bottom-8 pl-8 pr-2 pointer-events-none"></div>
+
+          <!-- Dashed Red Baseline Target Line at 5 points (5/12 = 41.6667% from bottom) -->
+          <div
+            class="absolute left-8 right-2 border-t-2 border-dashed border-rose-500/90 z-10 pointer-events-none"
+            style="bottom: calc(2rem + (100% - 3rem) * (5 / 12));"
+          >
+            <span class="absolute -top-5 right-0 text-[10px] font-bold tracking-wide text-rose-400 bg-slate-900/90 px-1.5 py-0.5 rounded border border-rose-500/40">
+              TARGET: 5 PTS
+            </span>
+          </div>
+
+          <!-- Bars Container -->
+          <div id="chart-bars" class="relative z-20 h-full w-full flex items-end justify-around gap-2 sm:gap-4"></div>
+        </div>
+      </div>
+
+      <!-- Weekly Evaluation Summary Panel (5 cols on lg) -->
+      <div class="lg:col-span-5 glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <h2 class="text-base sm:text-lg font-bold text-white">Weekly Evaluation</h2>
+            <span id="combo-bonus-badge" class="hidden text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              +2 Consistency Bonus!
+            </span>
+          </div>
+
+          <!-- Primary Tier Badge -->
+          <div id="tier-card" class="rounded-2xl p-4 border border-slate-700 bg-slate-900/60 flex items-center justify-between gap-3 mb-4 transition-all">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Overall Performance Tier</p>
+              <div class="flex items-baseline gap-2 mt-0.5">
+                <span id="summary-tier" class="text-2xl sm:text-3xl font-extrabold text-white">Tier F</span>
+                <span id="summary-tier-label" class="text-xs sm:text-sm font-semibold text-rose-400">Critical</span>
+              </div>
+              <p id="summary-tier-desc" class="text-xs text-slate-400 mt-1">Failed baseline requirements. Enforce accountability penalty.</p>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Total Score</p>
+              <p id="summary-total" class="text-3xl font-extrabold text-cyan-400">0</p>
+            </div>
+          </div>
+
+          <!-- 4 Metric Mini-Cards -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="glass-card-subtle rounded-xl p-3">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-cyan-400">Total Comp Hrs</p>
+              <p id="summary-comp" class="text-xl font-bold text-white mt-0.5">0 <span class="text-xs font-medium text-slate-400">hrs</span></p>
+            </div>
+
+            <div class="glass-card-subtle rounded-xl p-3">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">Total B.Sc. Hrs</p>
+              <p id="summary-bsc" class="text-xl font-bold text-white mt-0.5">0 <span class="text-xs font-medium text-slate-400">hrs</span></p>
+            </div>
+
+            <div class="glass-card-subtle rounded-xl p-3">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Bonus / Penalty</p>
+              <p id="summary-mod" class="text-xl font-bold text-white mt-0.5">0 <span class="text-xs font-medium text-slate-400">net</span></p>
+            </div>
+
+            <div class="glass-card-subtle rounded-xl p-3">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Daily Average</p>
+              <p id="summary-avg" class="text-xl font-bold text-white mt-0.5">0.0 <span class="text-xs font-medium text-slate-400">pts/day</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Day 6+ hr Consistency Bonus Indicator -->
+        <div id="combo-indicator" class="rounded-xl px-3.5 py-2.5 bg-slate-900/70 border border-slate-700/80 flex items-center justify-between text-xs">
+          <span class="text-slate-300 font-medium">3-Day 6+ pt Consistency Bonus (+2 pts)</span>
+          <span id="combo-status" class="font-bold text-slate-400">0 / 3 days</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. INTERACTIVE 7-DAY INPUT CARDS ==================== -->
+    <section>
+      <div class="flex flex-wrap items-end justify-between gap-2 mb-3">
+        <div>
+          <h2 class="text-lg font-bold text-white">Daily Log Cards (Mon – Sun)</h2>
+          <p class="text-xs text-slate-400">Tap <strong class="text-slate-200">+ / -</strong> to log hours. Auto-calculates <span class="text-amber-400">Imbalance Penalty (-1)</span> if either Comp or B.Sc. is 0 while total study &gt; 0.</p>
+        </div>
+      </div>
+
+      <!-- Responsive Grid: 1 col mobile, 2 cols sm, 3 cols lg, 4/7 balanced -->
+      <div id="days-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-3.5"></div>
+    </section>
+
+    <!-- ==================== 4. EDITABLE WEEKLY REFLECTION ==================== -->
+    <section class="glass-card rounded-2xl p-5 sm:p-6">
+      <div class="mb-4">
+        <h2 class="text-lg font-bold text-white">Weekly Evaluation &amp; Reflection</h2>
+        <p class="text-xs text-slate-400">Auto-saved locally in your browser. Write honestly—this is your mirror.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="md:col-span-2">
+          <label for="note-objective" class="block text-xs font-semibold uppercase tracking-wider text-cyan-300 mb-1.5">
+            Core Weekly Objective &amp; Milestones
+          </label>
+          <textarea
+            id="note-objective"
+            rows="2"
+            placeholder="e.g., Complete Math Time & Work, 3 RRB NTPC Mock Tests, and 2 B.Sc. CS Units..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition resize-y"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="note-topics" class="block text-xs font-semibold uppercase tracking-wider text-emerald-300 mb-1.5">
+            Topics &amp; Modules Mastered
+          </label>
+          <textarea
+            id="note-topics"
+            rows="2"
+            placeholder="What did you genuinely conquer this week?"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition resize-y"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="note-friction" class="block text-xs font-semibold uppercase tracking-wider text-rose-300 mb-1.5">
+            Primary Friction Points &amp; Time-Wasters
+          </label>
+          <textarea
+            id="note-friction"
+            rows="2"
+            placeholder="Reels, late wake-ups, weak topics—no excuses..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-rose-500 transition resize-y"
+          ></textarea>
+        </div>
+
+        <div class="md:col-span-2">
+          <label for="note-strengths" class="block text-xs font-semibold uppercase tracking-wider text-blue-300 mb-1.5">
+            Strengths &amp; Successful Progress Areas
+          </label>
+          <textarea
+            id="note-strengths"
+            rows="2"
+            placeholder="Which habit or subject gave you the best momentum?"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition resize-y"
+          ></textarea>
+        </div>
+
+        <!-- Reward & Penalty Boxes -->
+        <div class="rounded-xl p-3.5 bg-emerald-500/5 border border-emerald-500/25">
+          <label for="note-reward" class="block text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-1.5">
+            Incentive / Reward (Tier S / A Achieved)
+          </label>
+          <input
+            id="note-reward"
+            type="text"
+            placeholder="e.g., 2 hr gaming session + favorite food"
+            class="w-full px-3 py-2 rounded-lg bg-slate-900/80 border border-emerald-500/20 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 transition"
+          />
+        </div>
+
+        <div class="rounded-xl p-3.5 bg-rose-500/5 border border-rose-500/25">
+          <label for="note-penalty" class="block text-xs font-semibold uppercase tracking-wider text-rose-400 mb-1.5">
+            Accountability / Penalty (Tier F / Critical)
+          </label>
+          <input
+            id="note-penalty"
+            type="text"
+            placeholder="e.g., 3 days zero Reels/YouTube + 1 extra mock test"
+            class="w-full px-3 py-2 rounded-lg bg-slate-900/80 border border-rose-500/20 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-rose-400 transition"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Status -->
+    <footer class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 px-1">
+      <p>DDH — Daily Discipline Hub &bull; Offline-First Study System</p>
+      <p id="save-status" class="text-emerald-400/90 font-medium">All changes auto-saved locally</p>
+    </footer>
+  </div>
+
+  <!-- ==================== 5. RULEBOOK & MATRIX MODAL ==================== -->
+  <div id="modal-rules" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="glass-card rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-5 sm:p-6 border border-slate-700">
+      <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-700/70">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">Rulebook &amp; Evaluation Matrix</h3>
+          <p class="text-xs text-slate-400">1 Hour Deep Study = 1 Point Base System</p>
+        </div>
+        <button
+          id="btn-close-rules"
+          type="button"
+          class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition"
+          aria-label="Close Rulebook"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="mt-5 space-y-5 text-sm">
+        <!-- Point Allocation Matrix -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-cyan-400 mb-2">Point Allocation Matrix</h4>
+          <div class="overflow-x-auto rounded-xl border border-slate-700/70">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead class="bg-slate-800/90 text-slate-300">
+                <tr>
+                  <th class="px-3.5 py-2.5 font-semibold">Category / Action</th>
+                  <th class="px-3.5 py-2.5 font-semibold text-right">Impact</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 bg-slate-900/50">
+                <tr>
+                  <td class="px-3.5 py-2.5">Comp Study (UP Police / RRB NTPC)</td>
+                  <td class="px-3.5 py-2.5 text-right font-bold text-cyan-400">+1 pt / hr</td>
+                </tr>
+                <tr>
+                  <td class="px-3.5 py-2.5">B.Sc. Study (Math &amp; CS)</td>
+                  <td class="px-3.5 py-2.5 text-right font-bold text-emerald-400">+1 pt / hr</td>
+                </tr>
+                <tr>
+                  <td class="px-3.5 py-2.5">Assessment Bonus (Mock Test / Revision / PYQ)</td>
+                  <td class="px-3.5 py-2.5 text-right font-bold text-emerald-300">+1 pt</td>
+                </tr>
+                <tr>
+                  <td class="px-3.5 py-2.5">Consistency Bonus (3 Consecutive Days &ge;6 pts)</td>
+                  <td class="px-3.5 py-2.5 text-right font-bold text-amber-300">+2 pts (weekly)</td>
+                </tr>
+                <tr>
+                  <td class="px-3.5 py-2.5">Distraction Penalty (Phone / Reels interruption)</td>
+                  <td class="px-3.5 py-2.5 text-right font-bold text-rose-400">-1 pt each</td>
+                </tr>
+                <tr>
+                  <td class="px-3.5 py-2.5">Zero-Study Day (Unjustified inactivity)</td>
+                  <td class="px-3.5 py-2.5 text-right font-bold text-rose-500">-2 pts</td>
+                </tr>
+                <tr>
+                  <td class="px-3.5 py-2.5">Imbalance Penalty (Comp or B.Sc. = 0 when studying)</td>
+                  <td class="px-3.5 py-2.5 text-right font-bold text-amber-400">-1 pt (auto)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Performance Tiers Table -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">Performance Tiers (7-Day Scale)</h4>
+          <div class="overflow-x-auto rounded-xl border border-slate-700/70">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead class="bg-slate-800/90 text-slate-300">
+                <tr>
+                  <th class="px-3.5 py-2.5 font-semibold">Tier</th>
+                  <th class="px-3.5 py-2.5 font-semibold">Total Pts</th>
+                  <th class="px-3.5 py-2.5 font-semibold">Daily Avg</th>
+                  <th class="px-3.5 py-2.5 font-semibold">Verdict</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 bg-slate-900/50">
+                <tr>
+                  <td class="px-3.5 py-2 font-bold text-cyan-300">Tier S</td>
+                  <td class="px-3.5 py-2">42+</td>
+                  <td class="px-3.5 py-2">&ge;6.0</td>
+                  <td class="px-3.5 py-2 text-slate-300">Exemplary. Claim Reward.</td>
+                </tr>
+                <tr>
+                  <td class="px-3.5 py-2 font-bold text-emerald-300">Tier A</td>
+                  <td class="px-3.5 py-2">35 – 41</td>
+                  <td class="px-3.5 py-2">5.0 – 5.9</td>
+                  <td class="px-3.5 py-2 text-slate-300">Proficient. Solid momentum.</td>
+                </tr>
+                <tr>
+                  <td class="px-3.5 py-2 font-bold text-blue-300">Tier B</td>
+                  <td class="px-3.5 py-2">28 – 34</td>
+                  <td class="px-3.5 py-2">4.0 – 4.9</td>
+                  <td class="px-3.5 py-2 text-slate-300">Satisfactory. Cut distractions.</td>
+                </tr>
+                <tr>
+                  <td class="px-3.5 py-2 font-bold text-amber-300">Tier C</td>
+                  <td class="px-3.5 py-2">21 – 27</td>
+                  <td class="px-3.5 py-2">3.0 – 3.9</td>
+                  <td class="px-3.5 py-2 text-slate-300">Needs Improvement. Warning zone.</td>
+                </tr>
+                <tr>
+                  <td class="px-3.5 py-2 font-bold text-rose-400">Tier F</td>
+                  <td class="px-3.5 py-2">&le;20</td>
+                  <td class="px-3.5 py-2">&lt;3.0</td>
+                  <td class="px-3.5 py-2 text-slate-300">Critical. Enforce Penalty.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. CUSTOM RESET CONFIRM MODAL ==================== -->
+  <div id="modal-reset" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-rose-500/30">
+      <h3 class="text-lg font-extrabold text-white">Reset This Week?</h3>
+      <p class="text-sm text-slate-300 mt-2">
+        This will clear all 7 days of logged hours, bonuses, penalties, and weekly reflection notes. Your Candidate Name will be kept.
+      </p>
+      <div class="mt-6 flex items-center justify-end gap-3">
+        <button
+          id="btn-cancel-reset"
+          type="button"
+          class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+        >
+          Cancel
+        </button>
+        <button
+          id="btn-confirm-reset"
+          type="button"
+          class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-500 text-white shadow-lg shadow-rose-600/20 transition"
+        >
+          Yes, Reset Week
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ddh_weekly_tracker_v1';
+      const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const MAX_CHART_POINTS = 12;
+
+      // Default clean state structure
+      function createDefaultState() {
+        return {
+          candidate: '',
+          weekFrom: '',
+          weekTo: '',
+          days: DAYS.map((name) => ({
+            name,
+            comp: 0,        // Competitive hours (+1 pt/hr)
+            bsc: 0,         // B.Sc. hours (+1 pt/hr)
+            bonus: 0,       // Assessment bonus (+1 pt each)
+            distraction: 0, // Distraction penalty (-1 pt each)
+            zeroDay: false, // Zero-day toggle (-2 pts)
+          })),
+          notes: {
+            objective: '',
+            topics: '',
+            friction: '',
+            strengths: '',
+            reward: '',
+            penalty: '',
+          },
+        };
+      }
+
+      // Load state safely from localStorage
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          const def = createDefaultState();
+          return {
+            ...def,
+            ...parsed,
+            days: Array.isArray(parsed.days) && parsed.days.length === 7
+              ? parsed.days.map((d, idx) => ({ ...def.days[idx], ...d }))
+              : def.days,
+            notes: { ...def.notes, ...(parsed.notes || {}) },
+          };
+        } catch (err) {
+          console.error('Failed to load state:', err);
+          return createDefaultState();
+        }
+      }
+
+      let state = loadState();
+
+      // Save state safely to localStorage with brief UI feedback
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const status = document.getElementById('save-status');
+          if (status) {
+            status.textContent = 'Saved locally at ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          }
+        } catch (err) {
+          console.error('Failed to save state:', err);
+        }
+      }
+
+      // Calculate individual day metrics
+      function calculateDayStats(day) {
+        const comp = Math.max(0, Number(day.comp) || 0);
+        const bsc = Math.max(0, Number(day.bsc) || 0);
+        const bonus = Math.max(0, Number(day.bonus) || 0);
+        const distraction = Math.max(0, Number(day.distraction) || 0);
+        const zeroPenalty = day.zeroDay ? 2 : 0;
+
+        // Automatic Imbalance Penalty: -1 if total study > 0 and either track is 0
+        const studyTotal = comp + bsc;
+        const imbalancePenalty = studyTotal > 0 && (comp === 0 || bsc === 0) ? 1 : 0;
+
+        const net = studyTotal + bonus - distraction - zeroPenalty - imbalancePenalty;
+
+        return {
+          comp,
+          bsc,
+          studyTotal,
+          bonus,
+          distraction,
+          zeroPenalty,
+          imbalancePenalty,
+          net,
+        };
+      }
+
+      // Calculate weekly summary, streak, combo bonus, and tier
+      function calculateWeeklyStats() {
+        let totalComp = 0;
+        let totalBsc = 0;
+        let totalBonus = 0;
+        let totalPenalties = 0;
+        let sumDailyNet = 0;
+
+        // Streak = longest consecutive run of 5+ point days (or current active run from Mon/latest)
+        let currentStreak = 0;
+        let maxStreak = 0;
+
+        // 3-day 6+ pt Consistency Bonus check
+        let runSix = 0;
+        let maxRunSix = 0;
+
+        const dayResults = state.days.map((day) => {
+          const stats = calculateDayStats(day);
+          totalComp += stats.comp;
+          totalBsc += stats.bsc;
+          totalBonus += stats.bonus;
+          totalPenalties += stats.distraction + stats.zeroPenalty + stats.imbalancePenalty;
+          sumDailyNet += stats.net;
+
+          if (stats.net >= 5) {
+            currentStreak += 1;
+            if (currentStreak > maxStreak) maxStreak = currentStreak;
+          } else {
+            currentStreak = 0;
+          }
+
+          if (stats.net >= 6) {
+            runSix += 1;
+            if (runSix > maxRunSix) maxRunSix = runSix;
+          } else {
+            runSix = 0;
+          }
+
+          return stats;
+        });
+
+        const hasComboBonus = maxRunSix >= 3;
+        const comboBonusPts = hasComboBonus ? 2 : 0;
+        const weeklyTotal = sumDailyNet + comboBonusPts;
+        const dailyAvg = weeklyTotal / 7;
+        const netModifier = totalBonus + comboBonusPts - totalPenalties;
+
+        // Determine Tier
+        let tier = {
+          name: 'Tier F',
+          label: 'Critical',
+          desc: 'Failed baseline requirements. Enforce accountability penalty.',
+          textClass: 'text-rose-400',
+          borderClass: 'border-rose-500/40 bg-rose-500/10 neon-red',
+        };
+
+        if (weeklyTotal >= 42) {
+          tier = {
+            name: 'Tier S',
+            label: 'Exemplary',
+            desc: 'Outstanding focus and discipline. Eligible for Reward!',
+            textClass: 'text-cyan-300',
+            borderClass: 'border-cyan-400/50 bg-cyan-500/10 neon-cyan',
+          };
+        } else if (weeklyTotal >= 35) {
+          tier = {
+            name: 'Tier A',
+            label: 'Proficient',
+            desc: 'Consistent execution. Key target benchmarks achieved.',
+            textClass: 'text-emerald-300',
+            borderClass: 'border-emerald-400/50 bg-emerald-500/10 neon-emerald',
+          };
+        } else if (weeklyTotal >= 28) {
+          tier = {
+            name: 'Tier B',
+            label: 'Satisfactory',
+            desc: 'Moderate progress. Inconsistencies or distractions present.',
+            textClass: 'text-blue-300',
+            borderClass: 'border-blue-500/40 bg-blue-500/10',
+          };
+        } else if (weeklyTotal >= 21) {
+          tier = {
+            name: 'Tier C',
+            label: 'Needs Improvement',
+            desc: 'Sub-optimal output. High risk of falling behind schedule.',
+            textClass: 'text-amber-300',
+            borderClass: 'border-amber-500/40 bg-amber-500/10',
+          };
+        }
+
+        return {
+          dayResults,
+          totalComp,
+          totalBsc,
+          totalBonus,
+          totalPenalties,
+          netModifier,
+          comboBonusPts,
+          hasComboBonus,
+          maxRunSix,
+          weeklyTotal,
+          dailyAvg,
+          maxStreak,
+          tier,
+        };
+      }
+
+      // Render Y-axis grid lines once
+      function renderChartGrid() {
+        const grid = document.getElementById('chart-grid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        for (let val = 0; val <= MAX_CHART_POINTS; val += 2) {
+          const pct = (val / MAX_CHART_POINTS) * 100;
+          const line = document.createElement('div');
+          line.className = 'absolute left-8 right-2 border-t border-slate-700/45 flex items-center';
+          line.style.bottom = `${pct}%`;
+
+          const label = document.createElement('span');
+          label.className = 'absolute -left-7 text-[10px] font-medium text-slate-500 w-5 text-right';
+          label.textContent = val;
+
+          line.appendChild(label);
+          grid.appendChild(line);
+        }
+      }
+
+      // Render the 7-day bars dynamically
+      function renderChartBars(dayResults) {
+        const container = document.getElementById('chart-bars');
+        if (!container) return;
+        container.innerHTML = '';
+
+        dayResults.forEach((stats, idx) => {
+          const dayName = DAYS[idx];
+          const clamped = Math.max(0, Math.min(MAX_CHART_POINTS, stats.net));
+          const heightPct = (clamped / MAX_CHART_POINTS) * 100;
+
+          let barColor = 'bg-rose-500/80';
+          if (stats.net >= 5) {
+            barColor = 'bg-gradient-to-t from-blue-600 to-cyan-400 shadow-[0_0_14px_rgba(6,182,212,0.35)]';
+          } else if (stats.net > 0) {
+            barColor = 'bg-gradient-to-t from-amber-600 to-amber-400';
+          }
+
+          const col = document.createElement('div');
+          col.className = 'flex-1 h-full flex flex-col justify-end items-center group relative';
+
+          // Value label on top of bar
+          const valLabel = document.createElement('span');
+          valLabel.className = `text-[11px] font-bold mb-1 ${
+            stats.net >= 5 ? 'text-cyan-300' : stats.net > 0 ? 'text-amber-300' : 'text-rose-400'
+          }`;
+          valLabel.textContent = stats.net;
+
+          // Bar element
+          const bar = document.createElement('div');
+          bar.className = `chart-bar w-full max-w-[42px] rounded-t-lg ${barColor}`;
+          bar.style.height = stats.net <= 0 ? '4px' : `${heightPct}%`;
+          bar.title = `${dayName}: ${stats.net} pts (Comp: ${stats.comp}h, B.Sc.: ${stats.bsc}h)`;
+
+          // Day label below axis
+          const xLabel = document.createElement('span');
+          xLabel.className = 'absolute -bottom-6 text-[11px] font-semibold text-slate-400';
+          xLabel.textContent = dayName;
+
+          col.appendChild(valLabel);
+          col.appendChild(bar);
+          col.appendChild(xLabel);
+          container.appendChild(col);
+        });
+      }
+
+      // Render 7 interactive day cards
+      function renderDayCards(dayResults) {
+        const grid = document.getElementById('days-grid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        state.days.forEach((day, idx) => {
+          const stats = dayResults[idx];
+          const netColor =
+            stats.net >= 5 ? 'text-cyan-300' : stats.net > 0 ? 'text-amber-300' : 'text-rose-400';
+          const borderAccent =
+            stats.net >= 5
+              ? 'border-cyan-500/35'
+              : stats.zeroDay
+              ? 'border-rose-500/40'
+              : 'border-slate-700/70';
+
+          const card = document.createElement('div');
+          card.className = `glass-card rounded-2xl p-3.5 flex flex-col gap-3 border ${borderAccent} transition-all`;
+
+          card.innerHTML = `
+            <!-- Card Header -->
+            <div class="flex items-center justify-between border-b border-slate-700/60 pb-2">
+              <span class="text-sm font-extrabold tracking-wide text-white">${day.name}</span>
+              <div class="flex items-baseline gap-1">
+                <span class="text-lg font-extrabold ${netColor}">${stats.net}</span>
+                <span class="text-[10px] font-semibold text-slate-400 uppercase">pts</span>
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="space-y-2.5 text-xs no-select">
+              <!-- Comp Hours -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-medium text-cyan-300">Comp <span class="text-slate-500">(+1/h)</span></span>
+                <div class="flex items-center gap-1.5">
+                  <button data-day="${idx}" data-field="comp" data-delta="-0.5" class="btn-step w-6 h-6 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold transition">-</button>
+                  <span class="w-8 text-center font-bold text-white">${stats.comp}</span>
+                  <button data-day="${idx}" data-field="comp" data-delta="0.5" class="btn-step w-6 h-6 rounded-md bg-cyan-600/30 hover:bg-cyan-500/40 text-cyan-200 font-bold border border-cyan-500/30 transition">+</button>
+                </div>
+              </div>
+
+              <!-- B.Sc. Hours -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-medium text-emerald-300">B.Sc. <span class="text-slate-500">(+1/h)</span></span>
+                <div class="flex items-center gap-1.5">
+                  <button data-day="${idx}" data-field="bsc" data-delta="-0.5" class="btn-step w-6 h-6 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold transition">-</button>
+                  <span class="w-8 text-center font-bold text-white">${stats.bsc}</span>
+                  <button data-day="${idx}" data-field="bsc" data-delta="0.5" class="btn-step w-6 h-6 rounded-md bg-emerald-600/30 hover:bg-emerald-500/40 text-emerald-200 font-bold border border-emerald-500/30 transition">+</button>
+                </div>
+              </div>
+
+              <!-- Assessment Bonus -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-medium text-slate-300">Bonus <span class="text-slate-500">(+1)</span></span>
+                <div class="flex items-center gap-1.5">
+                  <button data-day="${idx}" data-field="bonus" data-delta="-1" class="btn-step w-6 h-6 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold transition">-</button>
+                  <span class="w-8 text-center font-bold text-emerald-300">${stats.bonus}</span>
+                  <button data-day="${idx}" data-field="bonus" data-delta="1" class="btn-step w-6 h-6 rounded-md bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold border border-emerald-500/20 transition">+</button>
+                </div>
+              </div>
+
+              <!-- Distraction Penalty -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-medium text-rose-300">Distract <span class="text-slate-500">(-1)</span></span>
+                <div class="flex items-center gap-1.5">
+                  <button data-day="${idx}" data-field="distraction" data-delta="-1" class="btn-step w-6 h-6 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold transition">-</button>
+                  <span class="w-8 text-center font-bold text-rose-400">${stats.distraction}</span>
+                  <button data-day="${idx}" data-field="distraction" data-delta="1" class="btn-step w-6 h-6 rounded-md bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-bold border border-rose-500/30 transition">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Zero Day Toggle & Imbalance Badge -->
+            <div class="pt-2 border-t border-slate-700/60 flex items-center justify-between gap-2">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-[11px] text-slate-300">
+                <input
+                  type="checkbox"
+                  data-day="${idx}"
+                  class="chk-zero rounded bg-slate-800 border-slate-600 text-rose-500 focus:ring-rose-500"
+                  ${day.zeroDay ? 'checked' : ''}
+                />
+                Zero-Day (-2)
+              </label>
+              ${
+                stats.imbalancePenalty > 0
+                  ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30" title="Imbalance Penalty: study both Comp & B.Sc.">Imb -1</span>`
+                  : `<span class="text-[10px] font-semibold text-slate-500">Balanced</span>`
+              }
+            </div>
+          `;
+
+          grid.appendChild(card);
+        });
+      }
+
+      // Master UI render function
+      function renderAll() {
+        const weekly = calculateWeeklyStats();
+
+        // Header Streak
+        document.getElementById('header-streak').textContent = weekly.maxStreak;
+
+        // Summary Panel
+        document.getElementById('summary-total').textContent = weekly.weeklyTotal;
+        document.getElementById('summary-comp').innerHTML = `${weekly.totalComp} <span class="text-xs font-medium text-slate-400">hrs</span>`;
+        document.getElementById('summary-bsc').innerHTML = `${weekly.totalBsc} <span class="text-xs font-medium text-slate-400">hrs</span>`;
+        const modSign = weekly.netModifier > 0 ? '+' : '';
+        document.getElementById('summary-mod').innerHTML = `${modSign}${weekly.netModifier} <span class="text-xs font-medium text-slate-400">net</span>`;
+        document.getElementById('summary-avg').innerHTML = `${weekly.dailyAvg.toFixed(1)} <span class="text-xs font-medium text-slate-400">pts/day</span>`;
+
+        // Tier Badge & Card
+        const tierCard = document.getElementById('tier-card');
+        tierCard.className = `rounded-2xl p-4 border flex items-center justify-between gap-3 mb-4 transition-all ${weekly.tier.borderClass}`;
+        document.getElementById('summary-tier').textContent = weekly.tier.name;
+        const tierLabel = document.getElementById('summary-tier-label');
+        tierLabel.textContent = weekly.tier.label;
+        tierLabel.className = `text-xs sm:text-sm font-semibold ${weekly.tier.textClass}`;
+        document.getElementById('summary-tier-desc').textContent = weekly.tier.desc;
+
+        // Consistency Bonus Indicator
+        const comboBadge = document.getElementById('combo-bonus-badge');
+        const comboStatus = document.getElementById('combo-status');
+        if (weekly.hasComboBonus) {
+          comboBadge.classList.remove('hidden');
+          comboStatus.textContent = 'UNLOCKED (+2 pts)';
+          comboStatus.className = 'font-bold text-emerald-400';
+        } else {
+          comboBadge.classList.add('hidden');
+          comboStatus.textContent = `${Math.min(3, weekly.maxRunSix)} / 3 days`;
+          comboStatus.className = 'font-bold text-slate-400';
+        }
+
+        // Chart & Cards
+        renderChartBars(weekly.dayResults);
+        renderDayCards(weekly.dayResults);
+      }
+
+      // Sync input fields with loaded state
+      function populateInputs() {
+        document.getElementById('meta-candidate').value = state.candidate || '';
+        document.getElementById('meta-from').value = state.weekFrom || '';
+        document.getElementById('meta-to').value = state.weekTo || '';
+
+        document.getElementById('note-objective').value = state.notes.objective || '';
+        document.getElementById('note-topics').value = state.notes.topics || '';
+        document.getElementById('note-friction').value = state.notes.friction || '';
+        document.getElementById('note-strengths').value = state.notes.strengths || '';
+        document.getElementById('note-reward').value = state.notes.reward || '';
+        document.getElementById('note-penalty').value = state.notes.penalty || '';
+      }
+
+      // Event Delegation for Day Card +/- buttons & Zero-Day checkbox
+      document.getElementById('days-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('.btn-step');
+        if (!btn) return;
+        const dayIdx = Number(btn.dataset.day);
+        const field = btn.dataset.field;
+        const delta = Number(btn.dataset.delta);
+
+        const nextVal = Math.max(0, Number(((state.days[dayIdx][field] || 0) + delta).toFixed(1)));
+        state.days[dayIdx][field] = nextVal;
+
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('days-grid').addEventListener('change', (e) => {
+        const chk = e.target.closest('.chk-zero');
+        if (!chk) return;
+        const dayIdx = Number(chk.dataset.day);
+        state.days[dayIdx].zeroDay = chk.checked;
+
+        saveState();
+        renderAll();
+      });
+
+      // Bind Metadata & Notes inputs
+      const fieldBindings = [
+        ['meta-candidate', (v) => (state.candidate = v)],
+        ['meta-from', (v) => (state.weekFrom = v)],
+        ['meta-to', (v) => (state.weekTo = v)],
+        ['note-objective', (v) => (state.notes.objective = v)],
+        ['note-topics', (v) => (state.notes.topics = v)],
+        ['note-friction', (v) => (state.notes.friction = v)],
+        ['note-strengths', (v) => (state.notes.strengths = v)],
+        ['note-reward', (v) => (state.notes.reward = v)],
+        ['note-penalty', (v) => (state.notes.penalty = v)],
+      ];
+
+      fieldBindings.forEach(([id, setter]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', (e) => {
+          setter(e.target.value);
+          saveState();
+        });
+      });
+
+      // Modal Helpers
+      function toggleModal(modalId, show) {
+        const el = document.getElementById(modalId);
+        if (!el) return;
+        if (show) {
+          el.classList.remove('hidden');
+          el.classList.add('flex');
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      }
+
+      document.getElementById('btn-open-rules').addEventListener('click', () => toggleModal('modal-rules', true));
+      document.getElementById('btn-close-rules').addEventListener('click', () => toggleModal('modal-rules', false));
+      document.getElementById('modal-rules').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-rules') toggleModal('modal-rules', false);
+      });
+
+      document.getElementById('btn-open-reset').addEventListener('click', () => toggleModal('modal-reset', true));
+      document.getElementById('btn-cancel-reset').addEventListener('click', () => toggleModal('modal-reset', false));
+      document.getElementById('modal-reset').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-reset') toggleModal('modal-reset', false);
+      });
+
+      document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+        const savedCandidate = state.candidate;
+        state = createDefaultState();
+        state.candidate = savedCandidate;
+        saveState();
+        populateInputs();
+        renderAll();
+        toggleModal('modal-reset', false);
+      });
+
+      // Initialize App
+      renderChartGrid();
+      populateInputs();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
